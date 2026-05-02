@@ -1,0 +1,109 @@
+/* 1. Google Fonts MUST be first — before any @tailwind directives */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,700&family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+/* 2. Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Base styles */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #f1ede3;
+  color: #1a1a18;
+  font-family: 'EB Garamond', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom colours as CSS vars ────────────────────────────────────── */
+:root {
+  --ink:      #1a1a18;
+  --paper:    #f1ede3;
+  --cobalt:   #1a3a8f;
+  --wine:     #8b1a2e;
+  --ochre:    #c8922a;
+  --blush:    #f0ddd5;
+  --sage:     #d4e0d0;
+}
+
+/* ── Typography helpers ────────────────────────────────────────────── */
+.display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "ss01";
+}
+.serif    { font-family: 'EB Garamond', Georgia, serif; }
+.mono     { font-family: 'Space Mono', 'Courier New', monospace; }
+.instrument { font-family: 'Instrument Serif', Georgia, serif; }
+
+/* ── Colour utility classes ────────────────────────────────────────── */
+.text-ink    { color: var(--ink); }
+.text-cobalt { color: var(--cobalt); }
+.text-wine   { color: var(--wine); }
+.text-ochre  { color: var(--ochre); }
+.bg-blush    { background-color: var(--blush); }
+.bg-cobalt   { background-color: var(--cobalt); }
+.bg-ochre    { background-color: var(--ochre); }
+.bg-ink      { background-color: var(--ink); }
+.bg-paper    { background-color: var(--paper); }
+.border-ink  { border-color: var(--ink); }
+
+/* ── Rule helpers ──────────────────────────────────────────────────── */
+.rule        { border-top: 1px solid var(--ink); }
+.rule-soft   { border-top: 1px solid rgba(26,26,24,0.15); }
+
+/* ── Highlight ─────────────────────────────────────────────────────── */
+.highlight {
+  background: linear-gradient(to bottom, transparent 55%, #f5d97a 55%);
+  padding: 0 2px;
+}
+
+/* ── Tile variants ─────────────────────────────────────────────────── */
+.tile {
+  border: 1px solid var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+
+.tile-dark   { background-color: var(--ink);    color: #f1ede3; }
+.tile-blush  { background-color: var(--blush);  color: var(--ink); }
+.tile-sage   { background-color: var(--sage);   color: var(--ink); }
+.tile-cobalt { background-color: var(--cobalt); color: #f1ede3; }
+
+/* ── Marquee animation ─────────────────────────────────────────────── */
+.marquee { animation: marquee-scroll 28s linear infinite; }
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Fade-up animation ─────────────────────────────────────────────── */
+.fade-up { animation: fade-up 0.45s ease both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Pulse dot ─────────────────────────────────────────────────────── */
+.pulse-dot { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Outlined number ───────────────────────────────────────────────── */
+.num-outline {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+
+/* ── Guilloche texture (subtle background pattern) ─────────────────── */
+.guilloche {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(26,26,24,0.03) 8px,
+    rgba(26,26,24,0.03) 9px
+  );
+}
